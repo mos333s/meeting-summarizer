@@ -13,7 +13,15 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "**/*.{ts,tsx,js,jsx,json,css,scss,md}": [
+    "apps/client/**/*.{ts,tsx}": [
+      "eslint -c apps/client/eslint.config.js --fix",
+      "prettier --write"
+    ],
+    "apps/server/**/*.ts": [
+      "oxlint -c apps/server/.oxlintrc.json --type-aware --fix",
+      "prettier --write"
+    ],
+    "**/*.{json,md,css,scss,js}": [
       "prettier --write"
     ]
   },
