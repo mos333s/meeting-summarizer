@@ -7,6 +7,11 @@
   "scripts": {
     "dev:client": "npm --workspace=apps/client run dev",
     "dev:server": "npm --workspace=apps/server run start:dev",
-    "build": "npm --workspaces run build"
+    "build": "npm --workspaces run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
   }
 }
