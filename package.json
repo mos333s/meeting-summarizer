@@ -1,0 +1,12 @@
+{
+  "name": "meeting-summarizer",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:client": "npm --workspace=apps/client run dev",
+    "dev:server": "npm --workspace=apps/server run start:dev",
+    "build": "npm --workspaces run build"
+  }
+}
