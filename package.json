@@ -14,11 +14,11 @@
   },
   "lint-staged": {
     "apps/client/**/*.{ts,tsx}": [
-      "eslint -c apps/client/eslint.config.js --fix",
+      "npm --workspace=apps/client exec -- eslint --fix",
       "prettier --write"
     ],
     "apps/server/**/*.ts": [
-      "oxlint -c apps/server/.oxlintrc.json --type-aware --fix",
+      "npm --workspace=apps/server exec -- oxlint --type-aware --fix",
       "prettier --write"
     ],
     "**/*.{json,md,css,scss,js}": [
