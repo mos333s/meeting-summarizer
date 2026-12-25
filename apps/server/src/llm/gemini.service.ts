@@ -65,7 +65,7 @@ export class GeminiService {
 
   constructor(private readonly configService: ConfigService) {
     const apiKey = this.configService.get<string>('GEMINI_API_KEY');
-    this.model = this.configService.get<string>('GEMINI_MODEL') || 'gemini-2.5-flash';
+    this.model = this.configService.get<string>('GEMINI_MODEL') || 'gemini-3.5-flash-lite';
     this.ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
   }
 
