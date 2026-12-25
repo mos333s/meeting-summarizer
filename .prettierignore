@@ -1,0 +1,16 @@
+# Dependencies & lockfiles
+node_modules/
+package-lock.json
+
+# Builds & caches
+dist/
+build/
+coverage/
+.vite/
+.nest/
+*.tsbuildinfo
+
+# Environment & logs
+.env*
+*.log
+.DS_Store
