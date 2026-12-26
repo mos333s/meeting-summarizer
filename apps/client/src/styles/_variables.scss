@@ -1,0 +1,44 @@
+// Typography
+$font-family-base: 'Inter', sans-serif;
+$font-size-base: 16px;
+$font-size-sm: 14px;
+$font-size-lg: 18px;
+$font-size-xl: 24px;
+$font-size-2xl: 32px;
+
+// Spacing and layout
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+
+$container-max-width: 1440px;
+
+// Breakpoints
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+
+// Colors
+$color-bg: #f1f3fb;
+$color-layout-bg: #fafafe;
+$color-component-bg: #fefdfe;
+$color-loader-bg: #ebebfd;
+
+$color-primary: #574edf;
+$color-primary-hover: #493fc9;
+
+$color-text-primary: #111438;
+$color-text-secondary: #666a91;
+
+$color-border: #e5e7f5;
+$color-success: #35b77e;
+$color-error: #e05260;
+
+// Border Radius
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+
+// Effects
+$shadow-card: 0 4px 16px rgba(30, 35, 90, 0.06);
+$transition-base: 200ms ease;
