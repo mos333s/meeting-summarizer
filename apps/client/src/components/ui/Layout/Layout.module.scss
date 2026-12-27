@@ -1,0 +1,53 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.wrapper {
+  min-height: 100vh;
+  @include flex(column, stretch, flex-start);
+  background-color: $color-bg;
+  color: $color-text-primary;
+  font-family: $font-family-base;
+}
+
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+
+  @include mobile {
+    padding: 0 $spacing-md;
+  }
+}
+
+.header {
+  position: sticky;
+  top: $spacing-md;
+  z-index: 10;
+  background-color: rgba($color-layout-bg, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: $shadow-card;
+  max-width: $container-max-width;
+  width: calc(100% - #{$spacing-md * 2});
+  background-color: $color-layout-bg;
+  border: 1px solid $color-border;
+  padding: $spacing-md 0;
+  border-radius: $radius-md;
+  margin: $spacing-md auto;
+}
+
+.logo {
+  height: 48px;
+  width: auto;
+  display: block;
+  margin-left: $spacing-sm;
+}
+
+.main {
+  flex: 1;
+  padding: $spacing-xl 0;
+
+  @include mobile {
+    padding: $spacing-lg 0;
+  }
+}

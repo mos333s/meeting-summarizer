@@ -1,0 +1,57 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  @include flex(row, center, flex-start, $spacing-md);
+  min-height: 80px;
+}
+
+.main {
+  @include flex(row, center, flex-start, $spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+.iconWrapper {
+  @include flex(row, center, center);
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  background-color: $color-primary;
+  color: $color-border;
+  border-radius: $radius-md;
+}
+
+.content {
+  @include flex(column, flex-start, center, 2px);
+}
+
+.title {
+  font-size: $font-size-2xl;
+  font-weight: 600;
+  line-height: 1.1;
+  color: $color-text-primary;
+}
+
+.subtitle {
+  font-size: $font-size-base;
+  font-weight: 400;
+  color: $color-text-secondary;
+  line-height: 1.4;
+}
+
+.illustration {
+  position: absolute;
+  right: -16px;
+  top: -32px;
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+
+  @include mobile {
+    display: none;
+  }
+}

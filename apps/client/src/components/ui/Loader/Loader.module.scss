@@ -1,0 +1,45 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.loader {
+  background: $color-loader-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  @include flex(row, center, center, $spacing-sm);
+  padding: $spacing-md $spacing-lg;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.spinner {
+  color: $color-primary;
+  flex-shrink: 0;
+  animation: spin 1s linear infinite;
+}
+
+.info {
+  @include flex(column, flex-start, center, 0px);
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
