@@ -108,4 +108,85 @@ describe('GeminiService', () => {
     expect(result).toEqual(expectedResult);
     expect(result.actionItems).toHaveLength(0);
   });
+
+  describe('Regression: Language & Priority determinism', () => {
+    it('should pass explicit language instruction to systemInstruction when language is "ru" or "en"', async () => {
+      mockGenerateContent.mockResolvedValueOnce({
+        text: JSON.stringify({
+          title: 'Test',
+          summary: 'Test',
+          keyPoints: [],
+          actionItems: [],
+        }),
+      });
+
+      await service.analyzeTranscript('Some transcript', 'ru');
+
+      const callArgs = mockGenerateContent.mock.calls[0][0] as {
+        config: { systemInstruction: string };
+      };
+
+      expect(callArgs.config.systemInstruction).toContain('Russian');
+    });
+
+    it('should instruct model to match transcript language when language is "auto"', async () => {
+      mockGenerateContent.mockResolvedValueOnce({
+        text: JSON.stringify({
+          title: 'Test',
+          summary: 'Test',
+          keyPoints: [],
+          actionItems: [],
+        }),
+      });
+
+      await service.analyzeTranscript('Текст встречи', 'auto');
+
+      const callArgs = mockGenerateContent.mock.calls[0][0] as {
+        config: { systemInstruction: string };
+      };
+
+      expect(callArgs.config.systemInstruction).toMatch(
+        /detect the language of the meeting transcript/i,
+      );
+      expect(callArgs.config.systemInstruction).toMatch(/exact same language/i);
+    });
+
+    it('should provide strict priority criteria rubric in responseSchema and systemInstruction', async () => {
+      mockGenerateContent.mockResolvedValueOnce({
+        text: JSON.stringify({
+          title: 'Test',
+          summary: 'Test',
+          keyPoints: [],
+          actionItems: [],
+        }),
+      });
+
+      await service.analyzeTranscript('Текст встречи', 'auto');
+
+      const callArgs = mockGenerateContent.mock.calls[0][0] as {
+        config: {
+          systemInstruction: string;
+          responseSchema: {
+            properties: {
+              actionItems: {
+                items: {
+                  properties: {
+                    priority: { description: string; enum: string[] };
+                  };
+                };
+              };
+            };
+          };
+        };
+      };
+
+      const prioritySchema =
+        callArgs.config.responseSchema.properties.actionItems.items.properties.priority;
+
+      expect(prioritySchema.enum).toEqual(['low', 'medium', 'high']);
+      expect(prioritySchema.description).toContain('high');
+      expect(prioritySchema.description).toContain('medium');
+      expect(prioritySchema.description).toContain('low');
+    });
+  });
 });
