@@ -1,0 +1,38 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  @include card;
+  overflow: hidden;
+}
+
+.header {
+  background-color: $color-loader-bg;
+  @include flex(row, center, flex-start, $spacing-sm);
+  padding: $spacing-md;
+}
+
+.icon {
+  color: $color-primary;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.summary {
+  padding-left: $spacing-md;
+  padding: 0 $spacing-md;
+  line-height: 1.5;
+}
+
+.list {
+  padding: 0 $spacing-md;
+  @include flex(column, stretch, flex-start, $spacing-sm);
+}
+
+.item {
+  padding-left: $spacing-md;
+  border-left: 2px solid $color-primary;
+  line-height: 1.4;
+}
