@@ -46,7 +46,12 @@ const analysisSchema: Schema = {
           priority: {
             type: Type.STRING,
             enum: ['low', 'medium', 'high'],
-            description: 'Estimated task priority based on urgency and context',
+            description: [
+              'Task priority strictly following these rules:',
+              '"high" — critical blockers, urgent deadlines (today/tomorrow/this week), or production issues;',
+              '"medium" — standard planned tasks with normal timelines or explicit assignees;',
+              '"low" — nice-to-have ideas, backlog items, or tasks without urgency/deadlines.',
+            ].join(''),
           },
         },
         required: ['task', 'assignee', 'deadline', 'priority'],
@@ -80,8 +85,8 @@ export class GeminiService {
 
     const languageInstruction =
       language === 'auto'
-        ? 'Respond in the same language as the meeting transcript.'
-        : `Respond strictly in ${language === 'ru' ? 'Russian' : 'English'}.`;
+        ? 'Detect the language of the meeting transcript and write ALL JSON string values (title, summary, keyPoints, task, assignee, deadline) strictly in that exact same language.'
+        : `Write ALL JSON string values (title, summary, keyPoints, task, assignee, deadline) strictly in ${language === 'ru' ? 'Russian' : 'English'}, regardless of the transcript language.`;
 
     try {
       const response = await this.ai.models.generateContent({
@@ -92,6 +97,8 @@ export class GeminiService {
             'You are an expert executive assistant that analyzes meeting transcripts.',
             'Extract a concise summary, key discussion points, and concrete action items.',
             'Do not invent facts, assignees, or deadlines not present in the transcript.',
+            languageInstruction,
+            'Assign task priority consistently: use "high" only for urgent deadlines or critical blockers, "medium" for regular tasks (default if unsure), and "low" for non-urgent ideas or backlog items.',
           ].join(' '),
           responseMimeType: 'application/json',
           responseSchema: analysisSchema,
