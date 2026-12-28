@@ -10,7 +10,7 @@
 
 ## Демо и материалы
 
-- **Live Demo (Frontend):** [https://meeting-summarizer-git-main-mos3s.vercel.app/](https://meeting-summarizer-git-main-mos3s.vercel.app/)
+- **Live Demo (Frontend):** [https://meeting-summarizer-mos3s.vercel.app/](https://meeting-summarizer-mos3s.vercel.app/)
 - **Backend API (Swagger):** [https://meeting-summarizer-api-czdz.onrender.com/api/docs](https://meeting-summarizer-api-czdz.onrender.com/api/docs)
 
 ---
